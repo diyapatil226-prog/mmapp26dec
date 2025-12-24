@@ -1,0 +1,65 @@
+<html>
+  <head> 
+    <title>Motivational Message App</title>
+    <style>
+      *{text-align:center; margin:auto; font-size:40px;}
+      body{background-color:lightpink; color:black;}
+
+      .cc{border:solid; padding:2%; width:60%; border-radius:30px;
+        box-shadow: 0px 10px 25px rgba(0,0,0,0.15); background: mistyrose;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;}
+
+    </style>
+  </head>
+
+  <body>
+    <br/>
+    
+    <h1>Motivational Message App</h1>
+    <br/>
+      <div class="cc">
+       <h2 id="msg"></h2>
+    </div>
+      <br/>
+
+     <script>
+       
+        function show()
+          {
+         
+             
+             let msg=document.getElementById("msg");
+    
+         
+             let url ="https://quotes-api-self.vercel.app/quote";
+    
+             fetch(url)
+             .then(res => res.json())
+             .then(data =>{
+              msg.innerHTML = `"${data.quote}"` + "<br/><br/>" + data.author;
+             })
+             .catch(err => {
+                  msg.innerHTML = "issue" + err;
+             });
+          }
+
+          show();
+            setInterval(show,5000);
+
+     </script>
+  </body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
